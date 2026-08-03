@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies
+        run: |
+          pip install maturin httpx pytest pytest-asyncio click fastapi h2
+          maturin develop --release
+
+      - name: Rust tests
+        run: cargo test --workspace
+
+      - name: Integration tests
+        run: pytest tests/integration -v
+
+      - name: Build wheel smoke test
+        run: |
+          maturin build --release -o dist
+          pip install dist/rusticorn-*.whl --force-reinstall
+          rusticorn --help
+          python -c "from rusticorn import rust_version; assert rust_version()"

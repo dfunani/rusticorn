@@ -1,0 +1,47 @@
+[package]
+name = "rusticorn-py"
+description = "PyO3 extension and ASGI bridge for Rusticorn"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[lib]
+name = "_rusticorn"
+crate-type = ["cdylib"]
+
+[dependencies]
+rusticorn-core = { path = "../rusticorn-core" }
+pyo3 = { workspace = true }
+pyo3-async-runtimes = { workspace = true }
+tokio = { workspace = true }
+hyper = { workspace = true }
+hyper-util = { workspace = true }
+http = { workspace = true }
+http-body = { workspace = true }
+httpdate = { workspace = true }
+http-body-util = { workspace = true }
+bytes = { workspace = true }
+futures-util = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+parking_lot = { workspace = true }
+tokio-rustls = { workspace = true }
+rustls = { workspace = true }
+tokio-tungstenite = { workspace = true }
+quinn = { workspace = true }
+h3 = { workspace = true }
+h3-quinn = { workspace = true }
+fastwebsockets = { version = "0.10", features = ["upgrade"] }
+miniz_oxide = { workspace = true }
+socket2 = { workspace = true }
+tokio-util = { workspace = true }
+
+[features]
+default = ["pyo3/extension-module"]
