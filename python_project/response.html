@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POST /hello-world?filter=true</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4f;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d9cfd;
+      --method: #3ecf8e;
+      --status: #f0b429;
+      --code: #0b1020;
+      --chip: #243044;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "SF Mono", "Menlo", "Consolas", ui-monospace, monospace;
+      background:
+        radial-gradient(ellipse at top left, #1a2a44 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem;
+    }
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .panel > h2 {
+      margin: 0 0 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .message-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: baseline;
+      background: var(--code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .method, .status-code {
+      font-weight: 700;
+    }
+    .method { color: var(--method); }
+    .status-code { color: var(--status); }
+    .path, .status-text { color: var(--accent); }
+    .version { color: var(--muted); font-size: 0.9rem; }
+    .headers-block,
+    .body-block {
+      margin-top: 1rem;
+    }
+    .headers-block h3,
+    .body-block h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .header-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .header-row {
+      display: grid;
+      grid-template-columns: minmax(8rem, 12rem) 1fr;
+      gap: 0.75rem 1rem;
+      align-items: start;
+      padding: 0.55rem 0.75rem;
+      background: var(--code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .header-name {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: fit-content;
+      word-break: break-word;
+    }
+    .header-value {
+      color: var(--text);
+      word-break: break-word;
+      padding-top: 0.15rem;
+    }
+    pre {
+      margin: 0;
+      padding: 1rem;
+      background: var(--code);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.9rem;
+    }
+    .empty {
+      color: var(--muted);
+      font-style: italic;
+      margin: 0;
+    }
+    @media (max-width: 640px) {
+      .header-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h2>Request</h2>
+      <div class="message-line">
+        <span class="method">POST</span>
+        <span class="path">/hello-world?filter=true</span>
+        <span class="version">HTTP/1.1</span>
+      </div>
+      <div class="headers-block">
+  <h3>Request headers</h3>
+  <div class="header-list"><div class="header-row">
+  <span class="header-name">Host</span>
+  <span class="header-value">127.0.0.1:1236</span>
+</div><div class="header-row">
+  <span class="header-name">User-Agent</span>
+  <span class="header-value">python-requests/2.34.2</span>
+</div><div class="header-row">
+  <span class="header-name">Accept-Encoding</span>
+  <span class="header-value">gzip, deflate</span>
+</div><div class="header-row">
+  <span class="header-name">Accept</span>
+  <span class="header-value">*/*</span>
+</div><div class="header-row">
+  <span class="header-name">Connection</span>
+  <span class="header-value">keep-alive</span>
+</div><div class="header-row">
+  <span class="header-name">Content-Length</span>
+  <span class="header-value">28</span>
+</div><div class="header-row">
+  <span class="header-name">Content-Type</span>
+  <span class="header-value">application/json</span>
+</div></div>
+</div>
+      <div class="body-block">
+  <h3>Request body</h3>
+  <pre>{&quot;name&quot;: &quot;John23&quot;, &quot;j&quot;: &quot;h&quot;}</pre>
+</div>
+    </section>
+
+    <section class="panel">
+      <h2>Response</h2>
+      <div class="message-line">
+        <span class="version">HTTP/1.1</span>
+        <span class="status-code">200</span>
+        <span class="status-text">OK</span>
+      </div>
+      <div class="headers-block">
+  <h3>Response headers</h3>
+  <div class="header-list"><div class="header-row">
+  <span class="header-name">Content-Type</span>
+  <span class="header-value">text/html; charset=utf-8</span>
+</div><div class="header-row">
+  <span class="header-name">Content-Length</span>
+  <span class="header-value">5882</span>
+</div><div class="header-row">
+  <span class="header-name">Server</span>
+  <span class="header-value">Rusticorn/1.0.0</span>
+</div><div class="header-row">
+  <span class="header-name">Date</span>
+  <span class="header-value">2026-08-17T03:11:30.148625+00:00</span>
+</div><div class="header-row">
+  <span class="header-name">Connection</span>
+  <span class="header-value">close</span>
+</div></div>
+</div>
+      <div class="body-block">
+  <h3>Response body</h3>
+  <pre>Rusticorn Response: 
+{&quot;name&quot;: &quot;John23&quot;, &quot;j&quot;: &quot;h&quot;}</pre>
+</div>
+    </section>
+  </main>
+</body>
+</html>

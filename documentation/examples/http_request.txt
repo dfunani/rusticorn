@@ -1,0 +1,10 @@
+POST /posts/42/comments HTTP/1.1
+Host: www.my-api.com
+Accept: application/json
+Authorization: Bearer N2E5NTU2MzQ5MGQ4N2UzNjIxOTY2ZDU1M2YwNjA3OGFjYjgyMjU4NQ
+Accept-Encoding: gzip, deflate, br
+Content-Type: application/json
+Content-Length: 28
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.13; rv:58.0)
+
+{"text":"this is a comment"}
