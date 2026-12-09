@@ -5,98 +5,14 @@ build-backend = "maturin"
 [project]
 name = "rusticorn"
 version = "0.1.0"
-description = "A production-grade ASGI web server for Python, built in Rust"
-readme = "README.md"
+description = "ASGI web server built in Rust"
 requires-python = ">=3.10"
-license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
-keywords = ["asgi", "server", "uvicorn", "fastapi", "rust", "http2", "http3"]
-classifiers = [
-    "Development Status :: 4 - Beta",
-    "Environment :: Web Environment",
-    "Framework :: AsyncIO",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Rust",
-    "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
-]
-dependencies = [
-    "click>=8.0",
-]
-
-[project.urls]
-Homepage = "https://github.com/delalifunani/rusticorn"
-Documentation = "https://github.com/delalifunani/rusticorn/tree/main/docs"
-Repository = "https://github.com/delalifunani/rusticorn"
-Issues = "https://github.com/delalifunani/rusticorn/issues"
-
-[project.optional-dependencies]
-standard = [
-    "rusticorn[reload]",
-    "rusticorn[env]",
-    "rusticorn[config]",
-    "rusticorn[uvloop]",
-    "websockets>=13.0",
-    "httpx>=0.27",
-    "h2>=4.0",
-]
-dev = [
-    "maturin>=1.7",
-    "pytest>=8.0",
-    "pytest-asyncio>=0.24",
-    "httpx>=0.27",
-    "h2>=4.0",
-    "websockets>=13.0",
-    "fastapi>=0.115",
-    "ruff>=0.8",
-    "mypy>=1.13",
-]
-gunicorn = [
-    "gunicorn>=22.0",
-]
-reload = [
-    "watchfiles>=0.24",
-]
-config = [
-    "tomli>=2.0; python_version<'3.11'",
-]
-env = [
-    "python-dotenv>=1.0",
-]
-otel = [
-    "opentelemetry-sdk>=1.27",
-    "opentelemetry-exporter-otlp-proto-grpc>=1.27",
-]
-uvloop = [
-    "uvloop>=0.21; platform_system != 'Windows'",
-]
+dependencies = ["click>=8.0"]
 
 [project.scripts]
 rusticorn = "rusticorn.main:main"
 
 [tool.maturin]
-manifest-path = "crates/rusticorn-py/Cargo.toml"
-module-name = "rusticorn._rusticorn"
-python-source = "python"
+manifest-path = "crates/rusticorn-integration/Cargo.toml"
+module-name = "_rusticorn"
 features = ["pyo3/extension-module"]
-
-[tool.ruff]
-target-version = "py310"
-line-length = 100
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM"]
-
-[tool.mypy]
-python_version = "3.10"
-strict = true
-
-[tool.pytest.ini_options]
-asyncio_mode = "auto"
-testpaths = ["tests"]
